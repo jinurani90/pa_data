@@ -1,9 +1,9 @@
 {
- "fetched_at": "2026-11-29T23:15:42Z",
- "weather_time": "2026-11-29T23:15",
- "temperature": 11.8,
- "humidity": 79,
- "wind_speed": 19.1,
+ "fetched_at": "2026-11-29T23:30:59Z",
+ "weather_time": "2026-11-29T23:30",
+ "temperature": 11.9,
+ "humidity": 78,
+ "wind_speed": 18.7,
  "precipitation": 0.0,
- "weather_code": 1
+ "weather_code": 2
 }
