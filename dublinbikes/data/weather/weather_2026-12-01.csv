@@ -21,3 +21,4 @@ fetched_at,status,weather_time,temperature,humidity,wind_speed,precipitation,wea
 2026-12-01T04:45:52Z,ok,2026-12-01T04:45,13.4,91,5.4,0.0,3,
 2026-12-01T05:01:11Z,ok,2026-12-01T05:00,13.5,90,4.7,0.0,3,
 2026-12-01T05:15:45Z,ok,2026-12-01T05:15,13.6,90,4.7,0.0,3,
+2026-12-01T05:30:55Z,error,,,,,,,"HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=20)"
