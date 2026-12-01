@@ -1,0 +1,2 @@
+fetched_at,status,weather_time,temperature,humidity,wind_speed,precipitation,weather_code,error
+2026-12-01T00:06:31Z,ok,2026-12-01T00:00,13.7,87,12.2,0.0,3,
