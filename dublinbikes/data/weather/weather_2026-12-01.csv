@@ -58,3 +58,4 @@ fetched_at,status,weather_time,temperature,humidity,wind_speed,precipitation,wea
 2026-12-01T12:48:31Z,ok,2026-12-01T12:45,15.4,84,19.4,0.0,3,
 2026-12-01T13:03:28Z,ok,2026-12-01T13:00,15.4,84,19.4,0.0,3,
 2026-12-01T13:18:29Z,error,,,,,,,"503 Server Error: Service Unavailable for url: https://api.open-meteo.com/v1/forecast?latitude=53.3498&longitude=-6.2603&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation,weathe"
+2026-12-01T13:21:35Z,error,,,,,,,"HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=20)"
