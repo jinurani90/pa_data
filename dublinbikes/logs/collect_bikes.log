@@ -8026,3 +8026,5 @@
 2026-12-01 12:39:28,393 INFO Saved 114 station rows to /home/runner/work/pa_data/pa_data/dublinbikes/data/bikes/csv/status_2026-12-01.csv (weather time 2026-12-01T12:30)
 2026-12-01 12:42:29,994 INFO Saved 114 station rows to /home/runner/work/pa_data/pa_data/dublinbikes/data/bikes/csv/status_2026-12-01.csv (weather time 2026-12-01T12:30)
 2026-12-01 12:45:45,437 INFO Saved 114 station rows to /home/runner/work/pa_data/pa_data/dublinbikes/data/bikes/csv/status_2026-12-01.csv (weather time 2026-12-01T12:30)
+2026-12-01 12:48:31,477 WARNING Attempt 1 failed for https://api.open-meteo.com/v1/forecast?latitude=53.3498&longitude=-6.2603&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation,weather_code: 503 Server Error: Service Unavailable for url: https://api.open-meteo.com/v1/forecast?latitude=53.3498&longitude=-6.2603&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation,weather_code
+2026-12-01 12:48:36,605 INFO Saved 114 station rows to /home/runner/work/pa_data/pa_data/dublinbikes/data/bikes/csv/status_2026-12-01.csv (weather time 2026-12-01T12:45)
