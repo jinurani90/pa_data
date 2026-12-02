@@ -8379,3 +8379,7 @@
 2026-12-02 04:01:08,367 INFO Feed has not changed since 2026-12-02T03:56:49.782Z; skipping
 2026-12-02 04:03:37,870 INFO Saved 114 station rows to /home/runner/work/pa_data/pa_data/dublinbikes/data/bikes/csv/status_2026-12-02.csv (weather time 2026-12-02T03:45)
 2026-12-02 04:06:30,731 INFO Saved 114 station rows to /home/runner/work/pa_data/pa_data/dublinbikes/data/bikes/csv/status_2026-12-02.csv (weather time 2026-12-02T03:45)
+2026-12-02 04:09:47,110 WARNING Attempt 1 failed for https://api.open-meteo.com/v1/forecast?latitude=53.3498&longitude=-6.2603&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation,weather_code: HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=20)
+2026-12-02 04:10:12,330 WARNING Attempt 2 failed for https://api.open-meteo.com/v1/forecast?latitude=53.3498&longitude=-6.2603&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation,weather_code: HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=20)
+2026-12-02 04:10:12,330 ERROR Weather request failed: HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=20)
+2026-12-02 04:10:12,332 INFO Saved 114 station rows to /home/runner/work/pa_data/pa_data/dublinbikes/data/bikes/csv/status_2026-12-02.csv (weather time 2026-12-02T03:45)
