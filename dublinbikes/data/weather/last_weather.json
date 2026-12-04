@@ -1,9 +1,9 @@
 {
- "fetched_at": "2026-12-04T01:11:26Z",
- "weather_time": "2026-12-04T01:00",
+ "fetched_at": "2026-12-04T01:30:55Z",
+ "weather_time": "2026-12-04T01:30",
  "temperature": 8.2,
  "humidity": 88,
- "wind_speed": 8.3,
+ "wind_speed": 7.6,
  "precipitation": 0.0,
  "weather_code": 2
 }
