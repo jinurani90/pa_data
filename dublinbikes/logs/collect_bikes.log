@@ -13620,3 +13620,4 @@
 2026-12-12 20:54:40,793 ERROR Weather request failed: 429 Client Error: Too Many Requests for url: https://api.open-meteo.com/v1/forecast?latitude=53.3498&longitude=-6.2603&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation,weather_code
 2026-12-12 20:54:40,794 INFO Saved 114 station rows to /home/runner/work/pa_data/pa_data/dublinbikes/data/bikes/csv/status_2026-12-12.csv (weather time 2026-12-12T20:30)
 2026-12-12 20:57:28,261 INFO Saved 114 station rows to /home/runner/work/pa_data/pa_data/dublinbikes/data/bikes/csv/status_2026-12-12.csv (weather time 2026-12-12T20:45)
+2026-12-12 21:01:07,475 INFO Saved 114 station rows to /home/runner/work/pa_data/pa_data/dublinbikes/data/bikes/csv/status_2026-12-12.csv (weather time 2026-12-12T20:45)
