@@ -1,5 +1,5 @@
 """Historical baseline per station, weekday and 30-minute slot, and anomaly scores
-(Paul's points 6, 7 and 8). Each date is compared ONLY with earlier dates (expanding).
+ Each date is compared ONLY with earlier dates (expanding).
 
 A slot is scored only with at least 3 earlier same-weekday days (or 5 days in a
 weekday/weekend pool). Until then it is 'insufficient_history' and never an anomaly.
@@ -7,7 +7,7 @@ weekday/weekend pool). Until then it is 'insufficient_history' and never an anom
 Run:  python analysis/baseline_anomaly.py  ->  data/features/anomaly_scores_30min.csv,
                                                 anomalies_to_investigate_30min.csv
 """
-import numpy as np
+import numpy as np 
 import pandas as pd
 
 from load_data import ROOT
