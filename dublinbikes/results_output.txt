@@ -1,0 +1,28 @@
+                               Measure   Value
+                   Rows after cleaning 1194939
+                              Stations     113
+            Busiest hour (Dublin time)    8:00
+ Activity at busiest hour (bikes/hour)     7.3
+Weekday activity at 08:00 (bikes/hour)    9.89
+Weekend activity at 08:00 (bikes/hour)    1.27
+                  Busiest station (ID)      69
+        Bikes moved at busiest station    5742
+    Activity when raining (bikes/hour)    3.23
+Activity when not raining (bikes/hour)    3.66
+           Readings with no change (%)    84.2
+           Possible redistribution (%)     0.2
+Saved results.csv
+
+Derived features:
+           Feature                                                        How it's made            Example / summary
+          slot_utc                                  collected_at rounded down to 15 min    2026-11-15 07:45:00+00:00
+       bike_change                           num_bikes minus station's previous reading                    mean -0.0
+minutes_since_last                        real minutes since station's previous reading               median 3.0 min
+   change_per_hour                                bike_change / minutes_since_last * 60         max 771.4 bikes/hour
+       change_type no change / increase / decrease / possible redistribution (5+ bikes)                 4 categories
+        local_time                              collected_at converted to Europe/Dublin    2026-11-15 07:52:22+00:00
+              hour                                          hour of day from local_time            busiest hour 8:00
+        is_weekend                                                   Saturday or Sunday 29.7% of readings at weekend
+          activity                                                 abs(change_per_hour)         mean 3.59 bikes/hour
+           raining                                                    precipitation > 0    16.3% of readings in rain
+Saved features.csv

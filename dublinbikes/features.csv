@@ -1,0 +1,11 @@
+Feature,How it's made,Example / summary
+slot_utc,collected_at rounded down to 15 min,2026-11-15 07:45:00+00:00
+bike_change,num_bikes minus station's previous reading,mean -0.0
+minutes_since_last,real minutes since station's previous reading,median 3.0 min
+change_per_hour,bike_change / minutes_since_last * 60,max 771.4 bikes/hour
+change_type,no change / increase / decrease / possible redistribution (5+ bikes),4 categories
+local_time,collected_at converted to Europe/Dublin,2026-11-15 07:52:22+00:00
+hour,hour of day from local_time,busiest hour 8:00
+is_weekend,Saturday or Sunday,29.7% of readings at weekend
+activity,abs(change_per_hour),mean 3.59 bikes/hour
+raining,precipitation > 0,16.3% of readings in rain

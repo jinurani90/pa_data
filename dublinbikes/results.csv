@@ -1,13 +1,13 @@
 Measure,Value
-Rows after cleaning,410111
+Rows after cleaning,1194939
 Stations,113
 Busiest hour (Dublin time),8:00
-Activity at busiest hour (bikes/hour),8.49
-Weekday activity at 08:00 (bikes/hour),10.68
-Weekend activity at 08:00 (bikes/hour),1.21
+Activity at busiest hour (bikes/hour),7.3
+Weekday activity at 08:00 (bikes/hour),9.89
+Weekend activity at 08:00 (bikes/hour),1.27
 Busiest station (ID),69
-Bikes moved at busiest station,2130
-Activity when raining (bikes/hour),3.21
-Activity when not raining (bikes/hour),3.92
-Readings with no change (%),83.0
-Possible redistribution (%),0.3
+Bikes moved at busiest station,5742
+Activity when raining (bikes/hour),3.23
+Activity when not raining (bikes/hour),3.66
+Readings with no change (%),84.2
+Possible redistribution (%),0.2

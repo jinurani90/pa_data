@@ -78,3 +78,49 @@ results = pd.DataFrame({
 print(results.to_string(index=False))
 results.to_csv(os.path.join(folder, "results.csv"), index=False)
 print("Saved results.csv")
+
+# ##########################################################
+# Features table: code written with AI help .
+# My part: the features come from my cleaning pipeline
+# (data_analysis.py), and I chose the rules behind them:
+# drop gaps > 30 min, >= 5 bikes = possible redistribution,
+# remove overnight not-renting readings.
+# ##########################################################
+
+# ---------- DERIVED FEATURES TABLE ----------
+print("\nDerived features:")
+
+features = pd.DataFrame({
+    "Feature": [
+        "slot_utc", "bike_change", "minutes_since_last", "change_per_hour",
+        "change_type", "local_time", "hour", "is_weekend", "activity", "raining",
+    ],
+    "How it's made": [
+        "collected_at rounded down to 15 min",
+        "num_bikes minus station's previous reading",
+        "real minutes since station's previous reading",
+        "bike_change / minutes_since_last * 60",
+        "no change / increase / decrease / possible redistribution (5+ bikes)",
+        "collected_at converted to Europe/Dublin",
+        "hour of day from local_time",
+        "Saturday or Sunday",
+        "abs(change_per_hour)",
+        "precipitation > 0",
+    ],
+    "Example / summary": [
+        df["slot_utc"].iloc[0],
+        "mean " + str(round(df["bike_change"].mean(), 3)),
+        "median " + str(round(df["minutes_since_last"].median(), 2)) + " min",
+        "max " + str(round(df["change_per_hour"].abs().max(), 1)) + " bikes/hour",
+        str(df["change_type"].nunique()) + " categories",
+        str(df["local_time"].iloc[0]),
+        "busiest hour " + str(busiest_hour) + ":00",
+        str(round(df["is_weekend"].mean() * 100, 1)) + "% of readings at weekend",
+        "mean " + str(round(riders["activity"].mean(), 2)) + " bikes/hour",
+        str(round((df["precipitation"] > 0).mean() * 100, 1)) + "% of readings in rain",
+    ],
+})
+
+print(features.to_string(index=False))
+features.to_csv(os.path.join(folder, "features.csv"), index=False)
+print("Saved features.csv")
