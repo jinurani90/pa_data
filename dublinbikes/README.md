@@ -111,6 +111,66 @@ weather to compare activity in rain and no rain.
 - **Quiet most of the time:** 83% of 3-minute readings show no change, and
   only 0.3% look like van redistribution.
 
+## Transformations (what I did to the raw data)
+
+1. Combined all daily CSVs (`status_*.csv`) into one table.
+2. Converted `collected_at` text into real UTC date-times.
+3. Removed duplicate rows (same station, same time). There were none.
+4. Kept only stations that are installed and renting.
+5. Filled missing weather by joining a historical weather file on the
+   15-minute slot (missing weather rows went from 32,986 to 0).
+6. Sorted each station's readings in time order.
+7. Compared each reading with the station's previous one (`groupby().diff()`).
+8. Dropped each station's first reading and any gap over 30 minutes.
+9. Converted times to Dublin time and pulled out hour and weekday.
+
+## New derived features (the new columns I created)
+
+Full table in `features.csv`.
+
+| Feature | How it's made | Example / summary |
+|---|---|---|
+| `slot_utc` | `collected_at` rounded down to 15 minutes, used to join weather | 2026-11-15 07:45 |
+| `bike_change` | bikes now minus the station's previous reading | mean 0.0 |
+| `minutes_since_last` | real minutes since the station's previous reading | median 3.0 min |
+| `change_per_hour` | `bike_change / minutes_since_last * 60` | max 771.4 (see Limitations) |
+| `change_type` | no change / increase / decrease / possible redistribution (5+ bikes) | 4 categories |
+| `local_time` | `collected_at` converted to Dublin time | 2026-11-15 07:52 |
+| `hour` | hour of day from `local_time` | busiest hour 8:00 |
+| `is_weekend` | Saturday or Sunday | 29.7% of readings |
+| `activity` | size of `change_per_hour` (ignores direction) | mean 3.59 bikes/hour |
+| `raining` | precipitation above 0 | 16.3% of readings |
+
+The rules behind these features are my own choices: gaps over 30 minutes
+are dropped, a change of 5 or more bikes is marked as possible
+redistribution, and overnight not-renting readings are removed. The code
+that saves the features table was written with AI help.
+
+## Results
+
+| Measure | Value |
+|---|---|
+| Rows after cleaning | 1,194,939 |
+| Stations | 113 |
+| Busiest hour (Dublin time) | 8:00 |
+| Activity at busiest hour | 7.3 bikes/hour |
+| Weekday activity at 08:00 | 9.89 bikes/hour |
+| Weekend activity at 08:00 | 1.27 bikes/hour |
+| Busiest station (ID) | 69 (5,742 bikes moved) |
+| Activity when raining | 3.23 bikes/hour |
+| Activity when not raining | 3.66 bikes/hour |
+| Readings with no change | 84.2% |
+| Possible redistribution | 0.2% |
+
+**What this means**
+- **Commuting:** at 8am, weekdays are about 8 times busier than weekends.
+- **Rain:** activity is about 12% lower when it rains. This is a link seen
+  over a short period, not proof that rain causes it.
+- **Quiet most of the time:** 84% of 3-minute readings show no change, and
+  only 0.2% look like van redistribution.
+
+
+
 ## Limitations
 - Only about two weeks of data, all in November.
 - The threshold of 5 bikes for redistribution is a guess, not confirmed by
