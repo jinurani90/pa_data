@@ -90,3 +90,4 @@ fetched_at,status,weather_time,temperature,humidity,wind_speed,precipitation,wea
 2026-12-17T22:03:57Z,ok,2026-12-17T22:00,9.0,85,14.0,0.0,3,
 2026-12-17T22:18:34Z,ok,2026-12-17T22:15,8.9,85,13.3,0.0,3,
 2026-12-17T22:33:31Z,ok,2026-12-17T22:30,9.0,84,13.0,0.0,3,
+2026-12-17T22:48:45Z,error,,,,,,,"429 Client Error: Too Many Requests for url: https://api.open-meteo.com/v1/forecast?latitude=53.3498&longitude=-6.2603&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation,weather_"
