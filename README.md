@@ -1,3 +1,9 @@
+# Dublin Bikes & Weather Analysis (CA2)
+
+The full project, code, transformations, derived features, and final results are in [dublinbikes/README.md](dublinbikes/README.md).
+
+
+
 ### #3.Predict which Dublin Bikes stations will have 2 or fewer bicycles available within the next 60 minutes, to help prioritise bicycle redistribution?
 
 -identify potential bicycle shortages in advance, allowing operators to prioritise stations for rebalancing vans.
