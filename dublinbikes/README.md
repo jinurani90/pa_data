@@ -88,7 +88,7 @@ three linked tables:
 Example queries: the top 5 busiest stations, and a **JOIN** of readings with
 weather to compare activity in rain and no rain.
 
-## Results
+## ## Early results (progress meeting, 27 November – first two weeks of data)
 
 | Measure | Value |
 |---|---|
@@ -103,6 +103,8 @@ weather to compare activity in rain and no rain.
 | Activity when not raining | 3.92 bikes/hour |
 | Readings with no change | 83.0% |
 | Possible redistribution | 0.3% |
+
+
 
 **What this means**
 - **Commuting:** at 8am, weekdays are about 9 times busier than weekends.
@@ -124,7 +126,7 @@ weather to compare activity in rain and no rain.
 8. Dropped each station's first reading and any gap over 30 minutes.
 9. Converted times to Dublin time and pulled out hour and weekday.
 
-## New derived features (the new columns I created)
+## New derived features
 
 Full table in `features.csv`.
 
@@ -146,7 +148,7 @@ are dropped, a change of 5 or more bikes is marked as possible
 redistribution, and overnight not-renting readings are removed. The code
 that saves the features table was written with AI help.
 
-## Results
+## Final results (one month of data, 15 November – 14 December)
 
 | Measure | Value |
 |---|---|
@@ -169,10 +171,11 @@ that saves the features table was written with AI help.
 - **Quiet most of the time:** 84% of 3-minute readings show no change, and
   only 0.2% look like van redistribution.
 
-
+  
 
 ## Limitations
-- Only about two weeks of data, all in November.
+- Only about one month of data (15 November to 14 December 2026).
+- Readings less than a minute apart can make change per hour look very large (up to 771 bikes/hour); removing them barely changes the averages.
 - The threshold of 5 bikes for redistribution is a guess, not confirmed by
   the operator.
 - The weather is for central Dublin, not for each station.

@@ -88,8 +88,7 @@ print("Saved results.csv")
 # ##########################################################
 
 # ---------- DERIVED FEATURES TABLE ----------
-print("\nNew derived features ):")
-
+print("\nNew derived features (the new columns I created):")
 features = pd.DataFrame({
     "Feature": [
         "slot_utc", "bike_change", "minutes_since_last", "change_per_hour",

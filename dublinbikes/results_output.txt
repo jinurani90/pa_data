@@ -13,7 +13,7 @@ Activity when not raining (bikes/hour)    3.66
            Possible redistribution (%)     0.2
 Saved results.csv
 
-Derived features:
+New derived features (the new columns I created):
            Feature                                                        How it's made            Example / summary
           slot_utc                                  collected_at rounded down to 15 min    2026-11-15 07:45:00+00:00
        bike_change                           num_bikes minus station's previous reading                    mean -0.0
