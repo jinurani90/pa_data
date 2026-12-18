@@ -11,12 +11,13 @@ A data pipeline that collects live Dublin Bikes station availability and central
 - **Coverage:** the main analysis covers one full month (**15 November to 14 December 2026**, 30 daily CSV files, `1,461,426` raw rows → `1,194,939` clean rows). Live collection continues automatically into `data/bikes/csv/`.
 
 ## Pipeline workflow
+1. **Collect.** An external scheduler on [cron-job.org](https://cron-job.org/) triggers the GitHub Actions workflow (`workflow_dispatch`) about every 3 minutes—used instead of GitHub's built-in scheduler for reliable 3-minute runs—to fetch live station status and central Dublin weather, appending each snapshot to a daily CSV (`data/bikes/csv/status_YYYY-MM-DD.csv`). [Workflow configuration](../.github/workflows/collect_bikes.yml) · [Collector script](collectors/bikes_collect.py)
+  <img width="1440" height="833" alt="Screenshot 2026-12-18 at 8 37 22 PM" src="https://github.com/user-attachments/assets/d0f25daf-357f-4b20-8ac6-0d08d187657c" />
 
-1. **Collect.** GitHub Actions runs the collector workflow about every 3 minutes to fetch live station status and central Dublin weather, appending each snapshot to a daily CSV (`data/bikes/csv/status_YYYY-MM-DD.csv`). [Workflow configuration](../.github/workflows/collect_bikes.yml) · [Collector script](collectors/bikes_collect.py)
-2. **Clean, transform, and engineer features.** Stacks all daily CSVs, parses UTC timestamps, checks duplicates (`0`), filters out overnight/out-of-service rows (`261,511` removed), fills missing weather by left-joining on 15-minute slots (`32,986` missing → `0`), computes station-level `bike_change`, real `minutes_since_last`, and `change_per_hour`, drops each station's first reading and gaps over 30 minutes, labels `change_type`, and writes `clean_data.csv` (generated locally, not tracked on GitHub). [Data analysis script](data_analysis.py)
-3. **Analyse usage patterns.** Converts timestamps to `Europe/Dublin` local time, excludes possible van redistribution (`>= 5` bikes), and compares rider activity by hour, weekday vs. weekend, top 10 busiest stations, and rain vs. no rain. [Pattern script](pattern.py)
-4. **Generate summary tables.** Computes final summary metrics and the derived features table, saving [`results.csv`](results.csv), [`features.csv`](features.csv), and [`results_output.txt`](results_output.txt). [Results script](results.py)
-5. **Store in relational databases (Supabase PostgreSQL).** Loads `clean_data.csv` into three normalised tables (`stations`, `weather`, `readings`) with primary and foreign keys and in hosted PostgreSQL on Supabase verifies row counts, and runs a SQL `JOIN` between readings and weather to confirm SQL matches pandas. [Supabase PostgreSQL script](postgres_db.py)
+3. **Clean, transform, and engineer features.** Stacks all daily CSVs, parses UTC timestamps, checks duplicates (`0`), filters out overnight/out-of-service rows (`261,511` removed), fills missing weather by left-joining on 15-minute slots (`32,986` missing → `0`), computes station-level `bike_change`, real `minutes_since_last`, and `change_per_hour`, drops each station's first reading and gaps over 30 minutes, labels `change_type`, and writes `clean_data.csv` (generated locally, not tracked on GitHub). [Data analysis script](data_analysis.py)
+4. **Analyse usage patterns.** Converts timestamps to `Europe/Dublin` local time, excludes possible van redistribution (`>= 5` bikes), and compares rider activity by hour, weekday vs. weekend, top 10 busiest stations, and rain vs. no rain. [Pattern script](pattern.py)
+5. **Generate summary tables.** Computes final summary metrics and the derived features table, saving [`results.csv`](results.csv), [`features.csv`](features.csv), and [`results_output.txt`](results_output.txt). [Results script](results.py)
+6. **Store in relational databases (Supabase PostgreSQL).** Loads `clean_data.csv` into three normalised tables (`stations`, `weather`, `readings`) with primary and foreign keys and in hosted PostgreSQL on Supabase verifies row counts, and runs a SQL `JOIN` between readings and weather to confirm SQL matches pandas. [Supabase PostgreSQL script](postgres_db.py)
 
 ## Transformations (what I did to the raw data)
 
@@ -38,6 +39,9 @@ A data pipeline that collects live Dublin Bikes station availability and central
 ### Relational tables & [`postgres_db.py`](postgres_db.py)
 
 The cleaned dataset is stored in three normalised tables  hosted PostgreSQL on Supabase (uploaded via `psycopg2` `COPY`, with `DATABASE_URL` kept in a gitignored `.env` file):
+
+<img width="1437" height="858" alt="Screenshot 2026-12-18 at 8 18 19 PM" src="https://github.com/user-attachments/assets/56147aff-5f9b-4a08-9fe2-8965552cc183" />
+
 
 | Table | Key | Rows | Purpose |
 |---|---|---|---|
