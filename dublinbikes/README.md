@@ -55,19 +55,21 @@ A data pipeline that collects live Dublin Bikes station availability and central
   over a short period, not proof that rain causes it.
 - **Quiet most of the time:** 83% of 3-minute readings show no change, and
   only 0.3% look like van redistribution.
+  
+## Database and new derived features
+ 
+### Relational tables & [`postgres_db.py`](postgres_db.py)
 
-## Transformations (what I did to the raw data)
+The cleaned dataset is stored in three normalised tables  hosted PostgreSQL on Supabase (uploaded via `psycopg2` `COPY`, with `DATABASE_URL` kept in a gitignored `.env` file):
 
-1. Combined all daily CSVs (`status_*.csv`) into one table.
-2. Converted `collected_at` text into real UTC date-times.
-3. Removed duplicate rows (same station, same time). There were none.
-4. Kept only stations that are installed and renting.
-5. Filled missing weather by joining a historical weather file on the
-   15-minute slot (missing weather rows went from 32,986 to 0).
-6. Sorted each station's readings in time order.
-7. Compared each reading with the station's previous one (`groupby().diff()`).
-8. Dropped each station's first reading and any gap over 30 minutes.
-9. Converted times to Dublin time and pulled out hour and weekday.
+| Table | Key | Rows | Purpose |
+|---|---|---|---|
+| `stations` | `station_id` (primary key) | `113` | One row per station. |
+| `weather` | `slot_utc` (primary key) | `2,277` | One row per 15-minute weather slot. |
+| `readings` | `reading_id` (primary key), foreign keys `station_id` and `slot_utc` | `1,194,939` | Each cleaned bike reading with its calculated change and category. |
+
+Both scripts verify all row counts and run a SQL `JOIN` between `readings` and `weather` comparing rain vs. no rain (`3.22` vs. `3.66` bikes/hour in Postgres, matching pandas).
+
 
 ## New derived features
 
