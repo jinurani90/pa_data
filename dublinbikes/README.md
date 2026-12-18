@@ -31,30 +31,7 @@ A data pipeline that collects live Dublin Bikes station availability and central
 9. Converted times to `Europe/Dublin` local time in [`pattern.py`](pattern.py) and [`results.py`](results.py) to extract `hour`, `is_weekend`, `activity`, and `raining`.
 
 
-## ## Early results (progress meeting, 27 November – first two weeks of data)
 
-| Measure | Value |
-|---|---|
-| Rows after cleaning | 410,111 |
-| Stations | 113 |
-| Busiest hour (Dublin time) | 8:00 |
-| Activity at busiest hour | 8.49 bikes/hour |
-| Weekday activity at 08:00 | 10.68 bikes/hour |
-| Weekend activity at 08:00 | 1.21 bikes/hour |
-| Busiest station (ID) | 69 (2,130 bikes moved) |
-| Activity when raining | 3.21 bikes/hour |
-| Activity when not raining | 3.92 bikes/hour |
-| Readings with no change | 83.0% |
-| Possible redistribution | 0.3% |
-
-
-
-**What this means**
-- **Commuting:** at 8am, weekdays are about 9 times busier than weekends.
-- **Rain:** activity is about 18% lower when it rains. This is a link seen
-  over a short period, not proof that rain causes it.
-- **Quiet most of the time:** 83% of 3-minute readings show no change, and
-  only 0.3% look like van redistribution.
   
 ## Database and new derived features
  
@@ -93,6 +70,33 @@ are dropped, a change of 5 or more bikes is marked as possible
 redistribution, and overnight not-renting readings are removed. The code
 that saves the features table was written with AI help.
 
+
+## ## Early results (progress meeting, 27 November – first two weeks of data)
+
+| Measure | Value |
+|---|---|
+| Rows after cleaning | 410,111 |
+| Stations | 113 |
+| Busiest hour (Dublin time) | 8:00 |
+| Activity at busiest hour | 8.49 bikes/hour |
+| Weekday activity at 08:00 | 10.68 bikes/hour |
+| Weekend activity at 08:00 | 1.21 bikes/hour |
+| Busiest station (ID) | 69 (2,130 bikes moved) |
+| Activity when raining | 3.21 bikes/hour |
+| Activity when not raining | 3.92 bikes/hour |
+| Readings with no change | 83.0% |
+| Possible redistribution | 0.3% |
+
+
+
+**What this means**
+- **Commuting:** at 8am, weekdays are about 9 times busier than weekends.
+- **Rain:** activity is about 18% lower when it rains. This is a link seen
+  over a short period, not proof that rain causes it.
+- **Quiet most of the time:** 83% of 3-minute readings show no change, and
+  only 0.3% look like van redistribution.
+
+
 ## Final results (one month of data, 15 November – 14 December)
 
 | Measure | Value |
@@ -113,7 +117,7 @@ that saves the features table was written with AI help.
 - **Commuting:** at 8am, weekdays are about 8 times busier than weekends.
 - **Rain:** activity is about 12% lower when it rains. This is a link seen
   over a short period, not proof that rain causes it.
-- **Quiet most of the time:** 84% of 3-minute readings show no change, and
+- **Quiet most of the time:** 84% of 3 minute readings show no change, and
   only 0.2% look like van redistribution.
 
   
@@ -125,4 +129,10 @@ that saves the features table was written with AI help.
   the operator.
 - The weather is for central Dublin, not for each station.
 - The 30-minute gap cut-off is a choice I made.
+
+ ## My work and AI help
+
+- **My work:** I chose the project questions, the cleaning and feature rules (overnight not renting removal, 30minute gap cut-off, 5bike redistribution threshold), ran the pipeline step by step, and checked all outputs and SQL database counts against pandas.
+- **AI help:** I used AI tools for pandas and SQL syntax suggestions, the collector setup, and the code that formats the summary tables.
+
 
