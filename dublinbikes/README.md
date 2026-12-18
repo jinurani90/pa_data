@@ -133,6 +133,5 @@ that saves the features table was written with AI help.
  ## My work and AI help
 
 - **My work:** I chose the project questions, the cleaning and feature rules (overnight not renting removal, 30minute gap cut-off, 5bike redistribution threshold), ran the pipeline step by step, and checked all outputs and SQL database counts against pandas.
-- **AI help:** I used AI tools for pandas and SQL syntax suggestions, the collector setup, and the code that formats the summary tables.
-
+- **AI help:** I used AI tools for pandas and SQL syntax suggestions, the collector setup, and the code that formats the summary tables. I also included annotations in every file to indicate where AI assistance was used.
 
