@@ -41,3 +41,5 @@ jobs:
             sleep $((RANDOM % 5 + 2))
           done
           exit 1
+
+# Created with step-by-step AI guidance using the GitHub Actions workflow documentation, and checked and verified on my repository.
