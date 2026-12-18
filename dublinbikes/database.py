@@ -1,3 +1,5 @@
+#I saved My all cleaned data In sqlLite first this code is generated with the help of Ai
+
 import os
 import sqlite3
 import pandas as pd
