@@ -18,4 +18,7 @@ clean_data.csv
 __pycache__/
 .venv/
 clean_data.csv
+dublinbikes.db.env
+
 dublinbikes.db
+.env
