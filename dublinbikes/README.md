@@ -71,7 +71,7 @@ redistribution, and overnight not-renting readings are removed. The code
 that saves the features table was written with AI help.
 
 
-## ## Early results (progress meeting, 27 November – first two weeks of data)
+## Early results (progress meeting, 27 November – first two weeks of data)
 
 | Measure | Value |
 |---|---|
