@@ -16,7 +16,20 @@ A data pipeline that collects live Dublin Bikes station availability and central
 2. **Clean, transform, and engineer features.** Stacks all daily CSVs, parses UTC timestamps, checks duplicates (`0`), filters out overnight/out-of-service rows (`261,511` removed), fills missing weather by left-joining on 15-minute slots (`32,986` missing → `0`), computes station-level `bike_change`, real `minutes_since_last`, and `change_per_hour`, drops each station's first reading and gaps over 30 minutes, labels `change_type`, and writes `clean_data.csv` (generated locally, not tracked on GitHub). [Data analysis script](data_analysis.py)
 3. **Analyse usage patterns.** Converts timestamps to `Europe/Dublin` local time, excludes possible van redistribution (`>= 5` bikes), and compares rider activity by hour, weekday vs. weekend, top 10 busiest stations, and rain vs. no rain. [Pattern script](pattern.py)
 4. **Generate summary tables.** Computes final summary metrics and the derived features table, saving [`results.csv`](results.csv), [`features.csv`](features.csv), and [`results_output.txt`](results_output.txt). [Results script](results.py)
-5. **Store in relational databases (SQLite and Supabase PostgreSQL).** Loads `clean_data.csv` into three normalised tables (`stations`, `weather`, `readings`) with primary and foreign keys—locally in SQLite (`dublinbikes.db`, gitignored) and in hosted PostgreSQL on Supabase—verifies row counts, and runs a SQL `JOIN` between readings and weather to confirm SQL matches pandas. [SQLite script](database.py) · [Supabase PostgreSQL script](postgres_db.py)
+5. **Store in relational databases (Supabase PostgreSQL).** Loads `clean_data.csv` into three normalised tables (`stations`, `weather`, `readings`) with primary and foreign keys and in hosted PostgreSQL on Supabase verifies row counts, and runs a SQL `JOIN` between readings and weather to confirm SQL matches pandas. [Supabase PostgreSQL script](postgres_db.py)
+
+## Transformations (what I did to the raw data)
+
+1. Combined all 30 daily CSVs (status_*.csv) into one table (1,461,426 rows).
+2. Converted collected_at text into real UTC date-times (pd.to_datetime(..., utc=True)).
+3. Checked for duplicate rows on (station_id, collected_at) (0 found).
+4. Kept only stations that are installed and renting (is_installed == 1 and is_renting == 1), removing `261,511` out-of-service/overnight rows (Dublin Bikes closes roughly 00:30–05:00).
+5. Filled missing weather by rounding each reading down to a 15 minute slot_utc and left-joining [`weather_backfill_15min.csv`](data/weather/weather_backfill_15min.csv) (missing weather dropped from `32,986` to `0`).
+6. Sorted each station's readings in time order (station_id, collected_at).
+7. Compared each reading with that station's previous reading using `groupby("station_id").diff()`.
+8. Dropped each station's first reading (`113`) and any gap over 30 minutes (`4,298` overnight/outage gaps), leaving `1,194,939` rows.
+9. Converted times to `Europe/Dublin` local time in [`pattern.py`](pattern.py) and [`results.py`](results.py) to extract `hour`, `is_weekend`, `activity`, and `raining`.
+
 
 ## ## Early results (progress meeting, 27 November – first two weeks of data)
 
