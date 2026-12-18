@@ -228,3 +228,6 @@ def collect_once() -> int:
 if __name__ == "__main__":
     save_stations()
     collect_once()
+
+
+# Chatgpt Link : https://chatgpt.com/s/cx_6b2544bf690881919b4cd70a3cfee2b5
