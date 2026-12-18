@@ -1,3 +1,5 @@
+#Generated using  Using Ai
+
 """Collect Dublin Bikes station status and Dublin weather to daily CSV files.
 
 SAFE UPGRADE (22 Nov 2026): the bike CSV files keep the SAME path
