@@ -5,8 +5,8 @@ CLEAN_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "clean_dat
 df = pd.read_csv(CLEAN_FILE, dtype={"station_id": str})
 df["collected_at"] = pd.to_datetime(df["collected_at"], utc=True)
                                     
-       # ----------  PATTERNS ----------
-print("Finding patterns...")
+       # ----------  PATTERNS ---------- # # used Ai for Generating This code 
+print("Finding patterns...")   # used Ai for Generating This code 
 
 # Use Dublin local time, not UTC, for hours and days
 df["local_time"] = df["collected_at"].dt.tz_convert("Europe/Dublin")
