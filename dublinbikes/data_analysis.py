@@ -5,7 +5,7 @@ import pandas as pd
 #DATA_FOLDER = "dublinbikes/data/bikes/csv"
 import os
 DATA_FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "bikes", "csv")
-print("Looking in:", DATA_FOLDER) #given by chatgpt
+print("Looking in:", DATA_FOLDER) #given by chatgpt 
 
 # Find every daily status file, e.g. status_2026-11-15.csv
 files = sorted(glob.glob(DATA_FOLDER + "/status_*.csv"))
@@ -127,3 +127,5 @@ print((df["change_type"].value_counts(normalize=True) * 100).round(1))
 # ---------- SAVE CLEAN DATA ----------
 df.to_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "clean_data.csv"), index=False)
 print("Saved clean_data.csv")
+
+# AI help: used AI guidance for Python/pandas syntax (glob, dt.floor, groupby.diff), then ran, checked, and verified all outputs myself.

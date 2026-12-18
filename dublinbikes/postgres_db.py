@@ -111,3 +111,6 @@ print("\nRain vs no rain (SQL JOIN in Postgres):", cur.fetchall())
 cur.close()
 conn.close()
 print("Done!")
+
+
+# Used the psycopg2 documentation for the connection and COPY syntax, and checked and verified the code with AI help.
