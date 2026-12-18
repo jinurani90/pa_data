@@ -1,92 +1,22 @@
-What the project does
+# Dublin Bikes & Weather Analysis
 
-A GitHub Actions workflow saves a snapshot of every Dublin Bikes station
-about every 3 minutes, along with the current Dublin weather. Each day goes
-into its own CSV file. The analysis looks at **how the number of bikes at
-each station changes between snapshots**, using the **real number of
-minutes** between them. It then asks when, where and in what weather bikes
-are used most.
+A data pipeline that collects live Dublin Bikes station availability and central Dublin weather snapshots about every 3 minutes, cleans and transforms the raw daily CSVs in Python, engineers time-based features, stores the cleaned data in both local SQLite and cloud PostgreSQL (Supabase), and analyses usage patterns by hour, day type, station, and weather.
 
-## Folder layout
+[GitHub Actions runs](https://github.com/jinurani90/pa_data/actions/workflows/collect_bikes.yml) · [Results CSV](results.csv) · [Derived Features CSV](features.csv) · [Latest Output](results_output.txt)
 
-| Path | What it is |
-|---|---|
-| `.github/workflows/collect_bikes.yml` | Runs the collector on a schedule |
-| `dublinbikes/collectors/bikes_collect.py` | Fetches bikes (GBFS) and weather (Open-Meteo), and appends to today's CSV |
-| `dublinbikes/data/bikes/csv/status_*.csv` | One CSV of station snapshots per day |
-| `dublinbikes/data/weather/weather_backfill_15min.csv` | Past weather in 15-minute slots, used to fill early gaps |
-| `dublinbikes/data_analysis.py` | Steps 1 to 5: load, clean, fill weather, bike changes, categories |
-| `dublinbikes/pattern.py` | Step 6: hourly, weekday/weekend, station and rain patterns |
-| `dublinbikes/results.py` | Step 7: summary results table, saved as `results.csv` |
-| `dublinbikes/database.py` | Step 8: stores the data in a SQLite relational database |
+## Data sources and coverage
 
-`clean_data.csv` and `dublinbikes.db` are generated files, so they are not
-stored on GitHub.
+- **Dublin Bikes GBFS API:** live station availability (`num_bikes`, `num_docks_available`, `is_installed`, `is_renting`) across **113** active stations.
+- **Open-Meteo Weather API:** central Dublin weather (`temperature`, `humidity`, `wind_speed`, `precipitation`, `weather_code`), plus a 15-minute historical backfill ([`weather_backfill_15min.csv`](data/weather/weather_backfill_15min.csv)) used to fill early missing weather readings.
+- **Coverage:** the main analysis covers one full month (**15 November to 14 December 2026**, 30 daily CSV files, `1,461,426` raw rows → `1,194,939` clean rows). Live collection continues automatically into `data/bikes/csv/`.
 
-## The steps, one by one
+## Pipeline workflow
 
-### Step 1: load the data (`data_analysis.py`)
-Finds every `status_*.csv` with `glob`, reads each one with pandas, skips
-empty files, and joins them with `pd.concat`. The folder path is built from
-`__file__`, so the script works from any folder.
-
-### Step 2: clean
-- Turns `collected_at` into real UTC dates.
-- Removes duplicate station and time rows (there were none).
-- Keeps only rows where the station is installed and renting.
-  **Why:** stations stop renting overnight (about 00:30 to 05:00), so those
-  rows don't show real usage. About 93% of the non-renting rows fell between
-  midnight and 5am.
-
-### Step 3: fill missing weather
-The early files had no weather. Each reading is rounded down to its
-15-minute slot (`dt.floor("15min")`), matched to the backfill file with a
-left merge, and only the empty cells are filled with `fillna`. The number of
-missing weather rows went from 32,986 to 0.
-
-### Step 4: bike change per station
-- Sorts by station, then by time.
-- `bike_change` is the number of bikes compared with that station's previous
-  reading (`groupby("station_id")` and `diff()`).
-- `minutes_since_last` is the real number of minutes between readings. The
-  median is about 3.0.
-- Gaps over 30 minutes are dropped, so they don't count as one huge change.
-- `change_per_hour = bike_change / minutes_since_last * 60`, so different gaps
-  can be compared fairly.
-
-### Step 5: categorise each change
-| Category | Rule |
-|---|---|
-| possible redistribution | the change is 5 or more bikes, up or down (exploratory threshold) |
-| net increase | the change is above 0 |
-| net decrease | the change is below 0 |
-| no change | the change is 0 |
-
-Redistribution is checked first, because a change of +6 is also above 0.
-
-### Step 6: patterns (`pattern.py`)
-Converts the times to Dublin local time, then measures activity as
-`abs(change_per_hour)`, leaving out possible van moves. It compares:
-1. activity by hour
-2. weekdays against weekends, hour by hour
-3. the busiest stations by total bikes moved
-4. rain (`precipitation > 0`) against no rain
-
-### Step 7: results table (`results.py`)
-Puts the key numbers in one table and saves it as `results.csv`.
-
-### Step 8: relational database (`database.py`)
-Stores the clean data in SQLite, a file database built into Python, as
-three linked tables:
-
-| Table | Key | Holds |
-|---|---|---|
-| `stations` | `station_id` (primary key) | one row per station |
-| `weather` | `slot_utc` (primary key) | one row per 15-minute weather slot |
-| `readings` | `reading_id`, plus foreign keys `station_id` and `slot_utc` | each bike reading with its change and category |
-
-Example queries: the top 5 busiest stations, and a **JOIN** of readings with
-weather to compare activity in rain and no rain.
+1. **Collect.** GitHub Actions runs the collector workflow about every 3 minutes to fetch live station status and central Dublin weather, appending each snapshot to a daily CSV (`data/bikes/csv/status_YYYY-MM-DD.csv`). [Workflow configuration](../.github/workflows/collect_bikes.yml) · [Collector script](collectors/bikes_collect.py)
+2. **Clean, transform, and engineer features.** Stacks all daily CSVs, parses UTC timestamps, checks duplicates (`0`), filters out overnight/out-of-service rows (`261,511` removed), fills missing weather by left-joining on 15-minute slots (`32,986` missing → `0`), computes station-level `bike_change`, real `minutes_since_last`, and `change_per_hour`, drops each station's first reading and gaps over 30 minutes, labels `change_type`, and writes `clean_data.csv` (generated locally, not tracked on GitHub). [Data analysis script](data_analysis.py)
+3. **Analyse usage patterns.** Converts timestamps to `Europe/Dublin` local time, excludes possible van redistribution (`>= 5` bikes), and compares rider activity by hour, weekday vs. weekend, top 10 busiest stations, and rain vs. no rain. [Pattern script](pattern.py)
+4. **Generate summary tables.** Computes final summary metrics and the derived features table, saving [`results.csv`](results.csv), [`features.csv`](features.csv), and [`results_output.txt`](results_output.txt). [Results script](results.py)
+5. **Store in relational databases (SQLite and Supabase PostgreSQL).** Loads `clean_data.csv` into three normalised tables (`stations`, `weather`, `readings`) with primary and foreign keys—locally in SQLite (`dublinbikes.db`, gitignored) and in hosted PostgreSQL on Supabase—verifies row counts, and runs a SQL `JOIN` between readings and weather to confirm SQL matches pandas. [SQLite script](database.py) · [Supabase PostgreSQL script](postgres_db.py)
 
 ## ## Early results (progress meeting, 27 November – first two weeks of data)
 
